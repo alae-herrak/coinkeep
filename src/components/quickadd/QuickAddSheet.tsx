@@ -489,10 +489,32 @@ function QuickAddForm({ initialType, editing, accounts, categories, lastUsedAcco
         </div>
       )}
 
-      {/* Date, account and note */}
+      {/* Account: one tap per account (switching wallet ↔ bank is common); transfers use the from/to pickers above */}
+      {!isTransfer && pickerAccounts.length > 1 && (
+        <div role="group" aria-label="Account" className="no-scrollbar -mx-0.5 flex shrink-0 items-center gap-2 overflow-x-auto p-0.5">
+          <Wallet size={16} aria-hidden className="ml-1 shrink-0 text-muted" />
+          {pickerAccounts.map((a) => {
+            const selected = a.id === accountId;
+            return (
+              <button
+                key={a.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setAccountId(a.id)}
+                className={`inline-flex min-h-11 max-w-[12rem] shrink-0 items-center rounded-full border px-4 text-sm font-medium transition ${
+                  selected ? 'border-accent bg-accent-soft text-text ring-1 ring-accent' : 'border-border bg-surface text-muted hover:bg-surface-2 hover:text-text'
+                }`}
+              >
+                <span className="truncate">{a.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Date and note */}
       <div className="flex shrink-0 flex-wrap items-center gap-2">
         <DateChip label="Date" icon={CalendarDays} value={date} onChange={setDate} />
-        {!isTransfer && <SelectChip label="Account" icon={Wallet} value={accountId ?? -1} onChange={setAccountId} options={accountOptions} />}
         <label className="relative inline-flex min-h-11 min-w-0 flex-1 basis-40 items-center rounded-full border border-border bg-surface pl-3.5 focus-within:ring-2 focus-within:ring-accent/40">
           <StickyNote size={16} aria-hidden className="shrink-0 text-muted" />
           <span className="sr-only">Note</span>

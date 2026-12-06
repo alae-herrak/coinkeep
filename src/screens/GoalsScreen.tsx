@@ -16,12 +16,12 @@ export function GoalsScreen() {
 
   const sheet = <GoalSheet open={creating} onClose={() => setCreating(false)} goal={null} onCreated={(id) => navigate(`/goals/${id}`)} />;
 
-  if (!goals) return <PageHeader title="Savings goals" />;
+  if (!goals) return <PageHeader title="Savings goals" backTo="/more" backLabel="Back to More" />;
 
   if (goals.active.length === 0 && goals.archived.length === 0) {
     return (
       <>
-        <PageHeader title="Savings goals" />
+        <PageHeader title="Savings goals" backTo="/more" backLabel="Back to More" />
         <EmptyState
           icon={PiggyBank}
           title="No goals yet"
@@ -37,6 +37,8 @@ export function GoalsScreen() {
     <>
       <PageHeader
         title="Savings goals"
+        backTo="/more"
+        backLabel="Back to More"
         action={
           <IconButton label="New goal" onClick={() => setCreating(true)}>
             <Plus size={22} />

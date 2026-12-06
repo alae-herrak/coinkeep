@@ -22,8 +22,6 @@ export function DebtsScreen() {
     <PageHeader
       title="Debts"
       subtitle="Pay them off when you’re ready"
-      backTo="/more"
-      backLabel="Back to More"
       action={
         <IconButton label="Add debt" onClick={() => setAdding(true)}>
           <Plus size={22} />

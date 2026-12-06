@@ -13,6 +13,11 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <title>Coinkeep</title>
+    <style>
+      /* Paint the right background before the stylesheet arrives (no white flash in dark mode). */
+      html { background: #f6f7f9; }
+      html.dark { background: #0e1015; }
+    </style>
     <script>
       // Apply the saved theme before first paint to avoid a light/dark flash.
       // The source of truth is IndexedDB; this localStorage copy is only a hint.
@@ -20,7 +25,10 @@
         var pref = 'system';
         try { pref = localStorage.getItem('coinkeep-theme') || 'system'; } catch (e) {}
         var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) document.documentElement.classList.add('dark');
+        if (dark) {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e1015');
+        }
       })();
     </script>
   </head>

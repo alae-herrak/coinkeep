@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { ChartPie, House, LayoutGrid, PiggyBank, ReceiptText, type LucideIcon } from 'lucide-react';
+import { ChartPie, HandCoins, House, LayoutGrid, ReceiptText, type LucideIcon } from 'lucide-react';
 
 interface Tab {
   to: string;
@@ -15,8 +15,8 @@ const TABS: Tab[] = [
   { to: '/', label: 'Home', icon: House, end: true },
   { to: '/transactions', label: 'Transactions', icon: ReceiptText },
   { to: '/insights', label: 'Insights', icon: ChartPie },
-  { to: '/goals', label: 'Goals', icon: PiggyBank },
-  { to: '/more', label: 'More', icon: LayoutGrid, alsoActiveOn: ['/budgets', '/bills', '/debts', '/settings'] },
+  { to: '/debts', label: 'Debts', icon: HandCoins },
+  { to: '/more', label: 'More', icon: LayoutGrid, alsoActiveOn: ['/budgets', '/bills', '/goals', '/settings'] },
 ];
 
 export function TabBar() {

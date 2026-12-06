@@ -9,7 +9,10 @@ import { VitePWA } from 'vite-plugin-pwa';
 const base = process.env.BASE_PATH ?? '/';
 const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
-const BACKGROUND = '#f6f7f9';
+// Android draws the launch splash from the manifest, before any of our code runs, and it can't
+// follow the app's theme. Use the dark background so opening in dark mode doesn't flash white;
+// the page switches the status bar to the light color right away when the light theme is on.
+const SPLASH_BACKGROUND = '#0e1015';
 
 export default defineConfig({
   base,
@@ -36,8 +39,8 @@ export default defineConfig({
         scope: base,
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: BACKGROUND,
-        background_color: BACKGROUND,
+        theme_color: SPLASH_BACKGROUND,
+        background_color: SPLASH_BACKGROUND,
         categories: ['finance', 'productivity'],
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
